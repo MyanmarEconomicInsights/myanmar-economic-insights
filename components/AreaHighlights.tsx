@@ -28,7 +28,7 @@ export default async function AreaHighlights({ data }: { data: Record<CategoryKe
                   // Trade and Conflict rows use the same format as the figure cards (Zaw, 30 Nov): bullet, bold place, what happened, grey source and date.
                   <>
                     <b className="area-val">{h.label}</b> <span className="area-lbl">{h.value}</span>
-                    <span className="area-sub">{[h.source, h.date && shortDate(h.date)].filter(Boolean).join(', ')}</span>
+                    <span className="area-sub">{[h.source, h.date && !/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(h.source) && shortDate(h.date)].filter(Boolean).join(', ')}</span>
                   </>
                 ) : (
                   <>
