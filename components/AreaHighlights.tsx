@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { CATEGORIES, CATEGORY_ORDER } from '@/lib/categories';
 import type { Highlight } from '@/lib/data';
-import type { CategoryKey, StatusLevel } from '@/lib/types';
+import type { CategoryKey } from '@/lib/types';
 import { getT, tw, type Lang } from '@/lib/i18n';
 import CategoryTag from './CategoryTag';
 import { shortDate } from './util';
-
-const ICON: Record<StatusLevel, string> = { open: '●', restricted: '◐', serious: '▲', closed: '■' };
 
 /** Full detail for the hover tooltip (and screen readers), so the card itself stays one short item per line. */
 const detail = (h: Highlight, lang: Lang) => [
@@ -25,12 +23,12 @@ export default async function AreaHighlights({ data }: { data: Record<CategoryKe
           <Link href={`/c/${CATEGORIES[k].slug}`} className="area-head"><CategoryTag k={k} short /></Link>
           <ul>
             {data[k].slice(0, 3).map((h) => (
-              <li key={h.label} title={detail(h, t.lang)} className={h.level ? 'is-status' : undefined}>
+              <li key={h.label} title={detail(h, t.lang)} className={h.level ? `lvl-${h.level}` : undefined}>
                 {h.level ? (
+                  // Trade and Conflict rows use the same format as the figure cards (Zaw, 30 Nov): bullet, bold place, what happened, grey source and date.
                   <>
-                    <span className={`area-ico ico-${h.level}`} aria-hidden>{ICON[h.level]}</span>
-                    <b className="area-name">{h.label}</b>
-                    <span className="area-sub">{h.value}</span>
+                    <b className="area-val">{h.label}</b> <span className="area-lbl">{h.value}</span>
+                    <span className="area-sub">{[h.source, h.date && shortDate(h.date)].filter(Boolean).join(', ')}</span>
                   </>
                 ) : (
                   <>
