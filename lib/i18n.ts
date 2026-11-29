@@ -127,6 +127,8 @@ const WORDS: Record<string, string> = {
   'Hot-season power demand met': 'နွေရာသီ လျှပ်စစ်လိုအပ်ချက် ဖြည့်ဆည်းနိုင်မှု',
   'Small oil wells destroyed, Magway': 'ဖျက်ဆီးခံရသော ရေနံတွင်းငယ်များ၊ မကွေး',
   'Garment factories applying to close (at least)': 'ပိတ်သိမ်းရန် လျှောက်ထားသော အထည်ချုပ်စက်ရုံ (အနည်းဆုံး)',
+  'Foreign brands announcing Myanmar exits, Nov 2026': 'နိုဝင်ဘာ 2026 တွင် မြန်မာမှ ထွက်ခွာမည်ဟု ကြေညာသော နိုင်ငံခြားကုမ္ပဏီ',
+  'International companies gone since the 2021 coup (DVB count)': '2021 အာဏာသိမ်းပြီးနောက် ထွက်ခွာ သို့မဟုတ် ရပ်ဆိုင်းသော နိုင်ငံတကာကုမ္ပဏီ (DVB စာရင်း)',
   'Kyat per US$, street (DVB)': 'ဒေါ်လာဈေး၊ ပြင်ပ (DVB)',
   'Kyat per US$, official': 'ဒေါ်လာဈေး၊ တရားဝင်',
   'Kyat per US$, remittance (official)': 'ဒေါ်လာဈေး၊ ငွေလွှဲ (တရားဝင်)',
