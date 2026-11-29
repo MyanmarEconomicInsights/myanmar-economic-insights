@@ -19,8 +19,8 @@ export const HIGHLIGHTS: Record<CategoryKey, HighlightDef[]> = {
     { kind: 'latest', board: 'trade', count: 3 },
   ],
   business: [
-    { kind: 'figure', key: 'power_demand_met', label: 'Hot-season power demand met', short: 'Power demand met', upIsBad: false },
-    { kind: 'figure', key: 'oil_wells_destroyed', location: 'Magway', label: 'Small oil wells destroyed, Magway', short: 'Oil wells destroyed', upIsBad: true },
+    { kind: 'figure', key: 'intl_exits_announced', label: 'Foreign brands announcing Myanmar exits, Nov 2026', short: 'Exits announced', upIsBad: true },
+    { kind: 'figure', key: 'intl_company_exits', label: 'International companies gone since the 2021 coup (DVB count)', short: 'Exits since coup', upIsBad: true },
     { kind: 'figure', key: 'garment_closure_applications', label: 'Garment factories applying to close (at least)', short: 'Garment closures', upIsBad: true },
   ],
   money: [
