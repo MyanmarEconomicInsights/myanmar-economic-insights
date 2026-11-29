@@ -294,8 +294,9 @@ table.weeks .wk span { font-size: 12px; color: var(--ink-3); }
 .area li { display: block; position: relative; padding: 6px 0 6px 12px; font-size: 13.5px; line-height: 1.35; border-top: 1px solid #efede8; }
 .area li:first-child { border-top: 0; padding-top: 2px; }
 .area li::before { content: "•"; position: absolute; left: 0; color: #9a9da4; }
-.area li.is-status { padding-left: 0; }
-.area li.is-status::before { content: none; }
+/* Trade and Conflict rows keep the same bullet; its colour carries the level (open / restricted / serious / closed) */
+.area li.lvl-open::before { color: var(--st-good); } .area li.lvl-restricted::before { color: #c98a00; }
+.area li.lvl-serious::before { color: var(--st-serious); } .area li.lvl-closed::before { color: var(--st-critical); }
 .area .area-val { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .area .area-lbl { font-size: 13.5px; color: var(--ink); margin: 0; }
 .area .area-name { font-size: 14px; font-weight: 600; }
