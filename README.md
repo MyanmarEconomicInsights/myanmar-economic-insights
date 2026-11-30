@@ -100,3 +100,8 @@ npm run dev
 ## Keep-alive
 
 `vercel.json` runs a daily cron to `/api/keepalive`, which does one tiny read so a free Supabase project doesn't pause. Optionally set `CRON_SECRET`.
+
+
+## Preview branch
+
+Code and design changes go to the `preview` branch first. Vercel builds a private preview link for it; check that link, then merge `preview` into `main` to publish. Daily and weekly content does not need this step.
