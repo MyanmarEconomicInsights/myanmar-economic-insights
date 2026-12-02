@@ -227,7 +227,7 @@ export async function getHighlights(): Promise<Record<CategoryKey, Highlight[]>>
       const first = series[0];
       const f = formatFigure(last);
       const item: Highlight = { label: h.label, short: h.short, value: f.value, date: last.observed_on, source: last.source };
-      if (first && first !== last && first.value) {
+      if (!h.noChange && first && first !== last && first.value) {
         const pct = ((last.value - first.value) / first.value) * 100;
         item.change = { pct, since: first.observed_on, bad: h.upIsBad ? pct > 0 : pct < 0 };
       } else if (f.rest) item.sub = f.rest;
