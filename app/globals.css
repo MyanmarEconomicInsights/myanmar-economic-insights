@@ -345,3 +345,6 @@ table.rcmp .pill { font-size: 11.5px; padding: 1px 8px; white-space: normal; }
 
 a.ext { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
 a.ext:hover { text-decoration-color: currentColor; }
+
+/* Key indicator cards: keep all five the same compact height (Zaw, Dec 2) — grey lines wrap to at most 2 lines; full text is in the hover tooltip. */
+.area .area-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
