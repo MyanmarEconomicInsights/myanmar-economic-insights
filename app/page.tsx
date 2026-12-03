@@ -5,6 +5,7 @@ import PriceCompare from '@/components/PriceCompare';
 import RouteCompare from '@/components/RouteCompare';
 import InFocusRail from '@/components/InFocusRail';
 import InformalPanel from '@/components/InformalPanel';
+import FlightsBox from '@/components/FlightsBox';
 import PostMeta, { periodLabel } from '@/components/PostMeta';
 import StatusBoard from '@/components/StatusBoard';
 import WeekTable from '@/components/WeekTable';
@@ -42,6 +43,7 @@ export default async function Home() {
       <AreaHighlights data={highlights} />
 
       <div className="trio">
+        <div className="trio-col">
         <section className="panel" style={{ borderTop: '4px solid var(--cat-money)' }}>
           <p className="section-title" style={{ marginBottom: 2 }}>{t.kyat_week}</p>
           <div className="kicker">{t.kyat_week_kicker}</div>
@@ -50,6 +52,8 @@ export default async function Home() {
             <p className="note">{t.official_note(off.value.toLocaleString('en-US'), off.source, Math.round((lastK.v / off.value - 1) * 100))} <Link href="/data?cat=money">{t.the_data}</Link>.</p>
           )}
         </section>
+        <FlightsBox />
+        </div>
         <section className="panel" style={{ borderTop: '4px solid var(--cat-prices)' }}>
           <p className="section-title" style={{ marginBottom: 2 }}>{t.prices_vs} {my ? ({ Sittwe: 'စစ်တွေ', Myitkyina: 'မြစ်ကြီးနား', Lashio: 'လားရှိုး', 'Hpa-An': 'ဘားအံ', Monywa: 'မုံရွာ', Kalay: 'ကလေး' } as Record<string, string>)[prices.town] ?? prices.town : prices.town}</p>
           <div className="kicker">{t.prices_kicker}</div>
