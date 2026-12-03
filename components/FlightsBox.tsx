@@ -35,12 +35,11 @@ export default async function FlightsBox() {
           <span key={r.loc}>
             {i > 0 && ' · '}
             {my ? r.my : r.loc} <b>{r.last ? r.last.value.toLocaleString('en-US') : '–'}</b>
-            {i === 0 && r.last && r.last.value >= 14 && <span className="fl-d"> (~{Math.round(r.last.value / 7)}{my ? ' တစ်ရက်' : '/day'})</span>}
           </span>
         ))}
       </p>
       <p className="fl-s">
-        {my ? 'ထွက်ခွာ' : 'Departures'}, Flightradar24, {fmtRange(latest)} · <Link href="/data?q=international%20flights">{my ? 'အသေးစိတ် →' : 'By destination →'}</Link>
+        Flightradar24, {fmtRange(latest)} · <Link href="/data?q=international%20flights">{my ? 'အသေးစိတ် →' : 'By destination →'}</Link>
       </p>
     </section>
   );
