@@ -6,6 +6,7 @@ import RouteCompare from '@/components/RouteCompare';
 import InFocusRail from '@/components/InFocusRail';
 import InformalPanel from '@/components/InformalPanel';
 import FlightsBox from '@/components/FlightsBox';
+import ShipsBox from '@/components/ShipsBox';
 import PostMeta, { periodLabel } from '@/components/PostMeta';
 import StatusBoard from '@/components/StatusBoard';
 import WeekTable from '@/components/WeekTable';
@@ -54,12 +55,15 @@ export default async function Home() {
         </section>
         <FlightsBox />
         </div>
-        <section className="panel" style={{ borderTop: '4px solid var(--cat-prices)' }}>
+        <div className="trio-col">
+        <section className="panel pcmp-panel" style={{ borderTop: '4px solid var(--cat-prices)' }}>
           <p className="section-title" style={{ marginBottom: 2 }}>{t.prices_vs} {my ? ({ Sittwe: 'စစ်တွေ', Myitkyina: 'မြစ်ကြီးနား', Lashio: 'လားရှိုး', 'Hpa-An': 'ဘားအံ', Monywa: 'မုံရွာ', Kalay: 'ကလေး' } as Record<string, string>)[prices.town] ?? prices.town : prices.town}</p>
           <div className="kicker">{t.prices_kicker}</div>
-          <PriceCompare rows={prices.rows.slice(0, 3)} town={prices.town} />
+          <PriceCompare rows={[...prices.rows.slice(0, 3).filter((r) => r.b), ...prices.rows.slice(0, 3).filter((r) => !r.b)].slice(0, 2)} town={prices.town} />
           <Link className="more" href="/c/prices">{t.all_prices}</Link>
         </section>
+        <ShipsBox />
+        </div>
         <section className="panel" style={{ borderTop: '4px solid var(--cat-trade)' }}>
           <p className="section-title" style={{ marginBottom: 2 }}>{t.routes_title}</p>
           <div className="kicker">{t.routes_kicker}</div>
