@@ -15,6 +15,9 @@ export function rotationIndex(today: string): number {
   return ((slots % COMPARE_TOWNS.length) + COMPARE_TOWNS.length) % COMPARE_TOWNS.length;
 }
 
+/** A town shown instead of the rotation for a few days (Zaw, Dec 8: Myitkyina this week). Dates are Myanmar time, inclusive. */
+export const PINNED_TOWN: { town: string; from: string; to: string } | null = { town: 'Myitkyina', from: '2026-12-08', to: '2026-12-13' };
+
 /** Basket items compared on the home page: Yangon series key, and the key used for each conflict town. */
 export const PRICE_COMPARE: { label: string; note?: string; a: { key: string; location: string }; townKey: string }[] = [
   { label: 'Rice', note: 'coarse', a: { key: 'rice_coarse', location: 'Yangon' }, townKey: 'rice' },
@@ -43,7 +46,12 @@ export async function getPriceCompare(): Promise<{ town: string; rows: PriceRow[
     return r && { place: s.location, value: r.value, unit: r.unit, date: r.observed_on, source: r.source };
   };
   const build = (town: string) => PRICE_COMPARE.map((p) => ({ label: p.label, note: p.note, a: latest(p.a), b: latest({ key: p.townKey, location: town }) }));
-  const start = rotationIndex(mmtToday());
+  const today = mmtToday();
+  if (PINNED_TOWN && today >= PINNED_TOWN.from && today <= PINNED_TOWN.to) {
+    const rows = build(PINNED_TOWN.town);
+    if (rows.filter((r) => r.b).length >= 2) return { town: PINNED_TOWN.town, rows };
+  }
+  const start = rotationIndex(today);
   for (let k = 0; k < COMPARE_TOWNS.length; k++) {
     const town = COMPARE_TOWNS[(start + k) % COMPARE_TOWNS.length];
     const rows = build(town);
