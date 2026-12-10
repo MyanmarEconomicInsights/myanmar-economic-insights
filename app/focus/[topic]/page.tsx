@@ -3,15 +3,11 @@ import { notFound } from 'next/navigation';
 import InFocusRail from '@/components/InFocusRail';
 import { periodLabel } from '@/components/PostMeta';
 import { FOCUS, byDate, fmtDate, getFocusCoverage, getFocusItems } from '@/lib/focus';
+import { FOCUS_MY_TEXT, getT } from '@/lib/i18n';
 
 export const revalidate = 300;
-export const dynamicParams = false;
 
 type Props = { params: Promise<{ topic: string }> };
-
-export function generateStaticParams() {
-  return FOCUS.map((t) => ({ topic: t.key }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { topic } = await params;
@@ -23,20 +19,21 @@ export default async function FocusPage({ params }: Props) {
   const { topic } = await params;
   const t = FOCUS.find((x) => x.key === topic);
   if (!t) notFound();
-  const [items, coverage] = await Promise.all([getFocusItems(t.key), getFocusCoverage(t)]);
+  const [items, coverage, d] = await Promise.all([getFocusItems(t.key), getFocusCoverage(t), getT()]);
+  const tr = d.lang === 'my' ? FOCUS_MY_TEXT[t.key] : undefined;
   const figures = items.filter((i) => i.kind === 'figure');
   const reports = items.filter((i) => i.kind === 'report').sort(byDate);
   return (
     <div className="grid">
       <div>
         <div className="panel">
-          <p className="section-title"><Link href="/focus" style={{ color: 'inherit' }}>In Focus</Link></p>
-          <h1 style={{ marginTop: 0 }}>{t.name}</h1>
-          <p className="dek" style={{ marginBottom: 0 }}>{t.intro}</p>
+          <p className="section-title"><Link href="/focus" style={{ color: 'inherit' }}>{d.in_focus}</Link></p>
+          <h1 style={{ marginTop: 0 }}>{tr?.name ?? t.name}</h1>
+          <p className="dek" style={{ marginBottom: 0 }}>{tr?.intro ?? t.intro}</p>
         </div>
         {figures.length > 0 && (
           <section className="panel">
-            <p className="section-title">Key numbers</p>
+            <p className="section-title">{d.key_numbers}</p>
             <div className="focus-figs">
               {figures.map((f) => (
                 <div key={f.title} className="desk" style={{ borderTopColor: 'var(--cat-conflict)' }}>
@@ -49,7 +46,7 @@ export default async function FocusPage({ params }: Props) {
           </section>
         )}
         <section className="panel">
-          <p className="section-title">Latest reports</p>
+          <p className="section-title">{d.latest_reports}</p>
           {reports.length ? (
             <ul className="list">
               {reports.map((r) => (
@@ -60,10 +57,10 @@ export default async function FocusPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          ) : <p className="kicker">Reports coming soon.</p>}
+          ) : <p className="kicker">{d.reports_soon_full}</p>}
         </section>
         <section className="panel">
-          <p className="section-title">From our coverage</p>
+          <p className="section-title">{d.from_coverage}</p>
           {coverage.length ? (
             <ul className="list">
               {coverage.map((e, i) => (
@@ -73,7 +70,7 @@ export default async function FocusPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          ) : <p className="kicker">Nothing yet.</p>}
+          ) : <p className="kicker">{d.nothing_short}</p>}
         </section>
       </div>
       <aside><InFocusRail /></aside>
