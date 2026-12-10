@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FOCUS } from '@/lib/focus';
 import { FOCUS_MY_TEXT, getT } from '@/lib/i18n';
 
-export const metadata = { title: 'In Focus', description: 'Special reports on scam centres, rare earths and critical minerals, and drugs and the illicit economy.' };
+export const metadata = { title: 'In Focus', description: 'Special reports on scam centres, rare earths and critical minerals, drugs and the illicit economy, and major economic reports on Myanmar.' };
 
 export default async function Page() {
   const t = await getT();
