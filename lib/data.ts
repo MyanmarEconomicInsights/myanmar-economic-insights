@@ -15,11 +15,14 @@ export const isDemo = !hasSupabase;
 type TrData = Record<string, unknown> & { sections?: { category: string; value?: string; label?: string; text_md?: string }[] };
 
 /** Translations for the current language (only Burmese is stored). Empty map for English or on any error. */
-async function trMap(kind: 'post' | 'status', refs: string[]): Promise<Map<string, TrData>> {
+export async function trMap(kind: 'post' | 'status' | 'focus', refs: string[]): Promise<Map<string, TrData>> {
   if (!refs.length || (await getLang()) !== 'my') return new Map();
   const db = supabaseRead();
   if (!db) return new Map();
-  const { data, error } = await db.from('monitor_i18n').select('ref,data').eq('kind', kind).eq('lang', 'my').in('ref', refs);
+  // In Focus titles can contain quotes and commas, which break an in() filter; there are few rows, so read them all.
+  let q = db.from('monitor_i18n').select('ref,data').eq('kind', kind).eq('lang', 'my');
+  if (kind !== 'focus') q = q.in('ref', refs);
+  const { data, error } = await q;
   if (error) { console.error('monitor_i18n', error.message); return new Map(); }
   return new Map(((data ?? []) as { ref: string; data: TrData }[]).map((r) => [r.ref, r.data]));
 }
