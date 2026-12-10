@@ -4,15 +4,27 @@ import { CATEGORIES, CATEGORY_ORDER } from '@/lib/categories';
 import { isDemo } from '@/lib/data';
 import { CAT_MY, getT, lp } from '@/lib/i18n';
 import { LangLinks, LangSwitch } from '@/components/LangLinks';
-import { SITE_ALT_NAME, SITE_NAME, SITE_SHORT, SITE_TAGLINE } from '@/lib/site';
+import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_ALT_NAME, SITE_NAME, SITE_SHORT, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+import { headers } from 'next/headers';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: { default: `${SITE_NAME} (${SITE_SHORT})`, template: `%s · ${SITE_SHORT}` },
-  applicationName: SITE_NAME,
-  keywords: [SITE_NAME, SITE_SHORT, SITE_ALT_NAME, 'Myanmar economy', 'Burma economy', 'kyat'],
-  description: SITE_TAGLINE,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // The proxy passes the page's path without /my, so every page links its English and Burmese versions for search engines.
+  const path = (await headers()).get('x-mei-path') || '/';
+  const my = path === '/' ? '/my' : `/my${path}`;
+  const verification: Metadata['verification'] = {};
+  if (GOOGLE_SITE_VERIFICATION) verification.google = GOOGLE_SITE_VERIFICATION;
+  if (BING_SITE_VERIFICATION) verification.other = { 'msvalidate.01': BING_SITE_VERIFICATION };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: `${SITE_NAME} (${SITE_SHORT})`, template: `%s · ${SITE_SHORT}` },
+    applicationName: SITE_NAME,
+    keywords: [SITE_NAME, SITE_SHORT, SITE_ALT_NAME, 'Myanmar economy', 'Burma economy', 'kyat'],
+    description: SITE_TAGLINE,
+    alternates: { languages: { en: path, my, 'x-default': path } },
+    verification,
+  };
+}
 
 const MY_CSS = `
 :lang(my) body, body:lang(my) { font-family: 'Noto Sans Myanmar', 'Myanmar Text', 'Pyidaungsu', system-ui, sans-serif; }
