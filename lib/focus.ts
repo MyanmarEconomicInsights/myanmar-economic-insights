@@ -1,7 +1,7 @@
 import { getSectionEntries, trMap, type SectionEntry } from './data';
 import { supabaseRead } from './supabase';
 
-export type FocusKey = 'scam-centres' | 'critical-minerals' | 'drugs';
+export type FocusKey = 'scam-centres' | 'critical-minerals' | 'drugs' | 'reports';
 
 export interface FocusTopic { key: FocusKey; name: string; short: string; intro: string; match: RegExp }
 
@@ -23,6 +23,12 @@ export const FOCUS: FocusTopic[] = [
     short: 'Methamphetamine, opium and heroin from the Golden Triangle, and the wider illicit economy around them.',
     intro: 'Shan State remains the centre of the Golden Triangle drug trade, producing methamphetamine, heroin and ketamine on a regional scale. Opium farming has spread as the legal economy has shrunk, and drug money is tied up with militias, checkpoints and the wider war economy.',
     match: /drug|meth|opium|heroin|yaba|ketamine|narcotic|poppy/i,
+  },
+  {
+    key: 'reports', name: 'Economic Reports',
+    short: 'Major reports on Myanmar’s economy from the World Bank, UN agencies and other institutions, with their key figures.',
+    intro: 'A shelf of the major economic reports on Myanmar, newest first: who published them, when, and the figures that matter most, each linked to the original. Numbers are quoted as the report gives them; where a report relies on military-government data, we say so.',
+    match: /world bank|economic monitor|unodc|undp|asian development bank|\bADB\b|\bIMF\b/i,
   },
 ];
 
