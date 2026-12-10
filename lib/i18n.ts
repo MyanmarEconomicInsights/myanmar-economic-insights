@@ -46,6 +46,9 @@ const EN = {
   item: 'Item', where: 'Where', latest: 'Latest', unit: 'Unit', date: 'Date', national: 'National', no_tracked: 'No tracked figures yet.',
   diff_dates: ' · readings on different dates', diff_units: 'Different units, not compared', lower: 'lower',
   in_focus: 'In Focus', latest_rep: 'Latest', reports_soon: 'Reports coming soon',
+  focus_dek: 'Special reports on the parts of Myanmar’s economy that the conflict has made central: key numbers, the latest research from credible institutions, and our own coverage.',
+  key_numbers: 'Key numbers', latest_reports: 'Latest reports', from_coverage: 'From our coverage',
+  reports_soon_full: 'Reports coming soon.', nothing_short: 'Nothing yet.',
   about: 'About',
 };
 type Dict = typeof EN;
@@ -82,6 +85,9 @@ const MY: Dict = {
   item: 'ပစ္စည်း', where: 'နေရာ', latest: 'နောက်ဆုံး', unit: 'ယူနစ်', date: 'ရက်စွဲ', national: 'တစ်နိုင်ငံလုံး', no_tracked: 'စောင့်ကြည့်ထားသော ကိန်းဂဏန်း မရှိသေးပါ။',
   diff_dates: ' · ရက်စွဲမတူသော ဈေးနှုန်းများ', diff_units: 'ယူနစ်မတူသဖြင့် နှိုင်းယှဉ်မထားပါ', lower: 'ပိုနိမ့်',
   in_focus: 'အထူးအာရုံစိုက်', latest_rep: 'နောက်ဆုံး', reports_soon: 'အစီရင်ခံစာများ မကြာမီ',
+  focus_dek: 'ပဋိပက္ခကြောင့် အဓိကကျလာသော မြန်မာ့စီးပွားရေး ကဏ္ဍများအကြောင်း အထူးအစီရင်ခံစာများ — အဓိက ကိန်းဂဏန်းများ၊ ယုံကြည်ရသော အဖွဲ့အစည်းများ၏ နောက်ဆုံး သုတေသနနှင့် ကျွန်ုပ်တို့၏ သတင်းများ။',
+  key_numbers: 'အဓိက ကိန်းဂဏန်းများ', latest_reports: 'နောက်ဆုံး အစီရင်ခံစာများ', from_coverage: 'ကျွန်ုပ်တို့၏ သတင်းများမှ',
+  reports_soon_full: 'အစီရင်ခံစာများ မကြာမီ ထည့်ပါမည်။', nothing_short: 'မရှိသေးပါ။',
   about: 'အကြောင်း',
 };
 
@@ -142,6 +148,25 @@ const WORDS: Record<string, string> = {
   Open: 'ဖွင့်', Restricted: 'ကန့်သတ်', Serious: 'ပြင်းထန်', Closed: 'ပိတ်',
 };
 export const tw = (lang: Lang, s: string) => (lang === 'my' ? WORDS[s] ?? s : s);
+
+/** In Focus topic names, one-line descriptions and intros in Burmese. */
+export const FOCUS_MY_TEXT: Record<string, { name: string; short: string; intro: string }> = {
+  'scam-centres': {
+    name: 'အွန်လိုင်းလိမ်လည်ရေး စခန်းများ',
+    short: 'မြန်မာ့နယ်စပ်ရှိ အွန်လိုင်းလိမ်လည်ရေး စခန်းများ၊ ထိုစခန်းများထဲသို့ လူကုန်ကူးခံရသူများနှင့် စခန်းများကို ကာကွယ်ပေးနေသော လက်နက်ကိုင်အဖွဲ့များ။',
+    intro: 'ထိုင်းနှင့် တရုတ်နယ်စပ်ရှိ လိမ်လည်ရေးစခန်းများသည် အွန်လိုင်းလိမ်လည်မှုကို စက်မှုလုပ်ငန်းအဆင့်ဖြင့် လုပ်ကိုင်နေပြီး လုပ်သားအများစုမှာ လူကုန်ကူးခံရသူများ ဖြစ်သည်။ လက်နက်ကိုင်အဖွဲ့များနှင့် ပြည်သူ့စစ်အဖွဲ့များက မြေငှားပေးပြီး လုံခြုံရေးကြေး ကောက်ခံသဖြင့် ဤလုပ်ငန်းသည် စစ်ပွဲ၏ ဝင်ငွေရင်းမြစ်တစ်ခုလည်း ဖြစ်နေသည်။ စီးနင်းဖမ်းဆီးမှုနှင့် ပြန်ပို့မှုများက လုပ်ငန်းကို အဆုံးသတ်ခြင်းမဟုတ်ဘဲ နေရာရွှေ့စေရုံသာ ဖြစ်ပြီး ငွေများမှာ crypto နှင့် တရားမဝင် လမ်းကြောင်းများမှတစ်ဆင့် ဆက်စီးဆင်းနေသည်။',
+  },
+  'critical-minerals': {
+    name: 'ရှားပါးမြေနှင့် အရေးပါသော တွင်းထွက်များ',
+    short: 'ပဋိပက္ခဒေသများတွင် အများအားဖြင့် တရုတ်အတွက် တူးဖော်နေသော ရှားပါးမြေ၊ သံဖြူနှင့် အခြားတွင်းထွက်များ၊ ၎င်းတို့ကို မည်သူ ထိန်းချုပ်ပြီး အခွန်ကောက်နေသနည်း။',
+    intro: 'မြန်မာနိုင်ငံသည် ကမ္ဘာ့ အကြီးဆုံး ရှားပါးမြေလေး (heavy rare earths) ရင်းမြစ်များထဲတွင် ပါဝင်ပြီး အများစုကို လက်နက်ကိုင်အဖွဲ့များ ထိန်းချုပ်ထားသော ကချင်နှင့် ရှမ်းဒေသများတွင် တူးဖော်ကာ တရုတ်သို့ တင်ပို့သည်။ သတ္တုတွင်းများနှင့် နယ်စပ်လမ်းကြောင်းများကို ထိန်းချုပ်ရေးသည် စစ်ပွဲ၏ အဓိကဆုလာဘ် ဖြစ်လာပြီး တရုတ်၊ အိန္ဒိယနှင့် အနောက်နိုင်ငံများ၏ စိတ်ဝင်စားမှုလည်း တိုးလာနေသည်။',
+  },
+  drugs: {
+    name: 'မူးယစ်ဆေးနှင့် တရားမဝင် စီးပွားရေး',
+    short: 'ရွှေတြိဂံဒေသမှ မက်သာဖီတမင်း၊ ဘိန်းနှင့် ဘိန်းဖြူ၊ ၎င်းတို့နှင့် ဆက်စပ်သော တရားမဝင် စီးပွားရေး။',
+    intro: 'ရှမ်းပြည်နယ်သည် ရွှေတြိဂံ မူးယစ်ဆေးကုန်ကူးမှု၏ ဗဟိုချက်အဖြစ် ဆက်ရှိနေပြီး မက်သာဖီတမင်း၊ ဘိန်းဖြူနှင့် ကက်တမင်းကို ဒေသတွင်းအဆင့်ဖြင့် ထုတ်လုပ်နေသည်။ တရားဝင်စီးပွားရေး ကျုံ့လာသည်နှင့်အမျှ ဘိန်းစိုက်ပျိုးမှု ပြန့်ပွားလာပြီး မူးယစ်ဆေးငွေများမှာ ပြည်သူ့စစ်အဖွဲ့များ၊ ဂိတ်များနှင့် စစ်စီးပွားရေးတစ်ခုလုံးနှင့် ဆက်နွှယ်နေသည်။',
+  },
+};
 
 /** In Focus topic names in Burmese. */
 export const FOCUS_MY: Record<string, string> = {
