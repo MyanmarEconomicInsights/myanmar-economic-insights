@@ -1,4 +1,4 @@
-import { getSectionEntries, type SectionEntry } from './data';
+import { getSectionEntries, trMap, type SectionEntry } from './data';
 import { supabaseRead } from './supabase';
 
 export type FocusKey = 'scam-centres' | 'critical-minerals' | 'drugs';
@@ -44,7 +44,21 @@ export async function getFocusItems(topic?: FocusKey): Promise<FocusItem[]> {
   if (topic) q = q.eq('topic', topic);
   const { data, error } = await q;
   if (error) { console.error('getFocusItems', error.message); return []; }
-  return (data ?? []) as FocusItem[];
+  return trFocus((data ?? []) as FocusItem[]);
+}
+
+/** Translation key for a monitor_focus row in monitor_i18n (kind 'focus'). */
+export const focusRef = (i: Pick<FocusItem, 'topic' | 'kind' | 'title'>) => `${i.topic}|${i.kind}|${i.title}`;
+
+/** Overlay Burmese title, value and summary (Burmese pages only); org, links and dates stay as published. */
+async function trFocus(items: FocusItem[]): Promise<FocusItem[]> {
+  const m = await trMap('focus', items.map(focusRef));
+  if (!m.size) return items;
+  const s = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
+  return items.map((i) => {
+    const t = m.get(focusRef(i));
+    return t ? { ...i, title: s(t.title) ?? i.title, value: s(t.value) ?? i.value, summary: s(t.summary) ?? i.summary } : i;
+  });
 }
 
 /** Items from our own daily and weekly posts that mention the topic. */
