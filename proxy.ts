@@ -11,9 +11,11 @@ export function proxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = pathname.slice(3) || '/';
     headers.set('x-mei-lang', 'my');
+    headers.set('x-mei-path', url.pathname);
     return NextResponse.rewrite(url, { request: { headers } });
   }
   headers.delete('x-mei-lang');
+  headers.set('x-mei-path', pathname);
   return NextResponse.next({ request: { headers } });
 }
 
