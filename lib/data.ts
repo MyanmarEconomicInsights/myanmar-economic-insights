@@ -219,11 +219,34 @@ export async function getHighlights(): Promise<Record<CategoryKey, Highlight[]>>
         for (const s of rows) items.push({ label: s.name, value: s.status, date: s.as_of, source: s.source, sub: s.note ?? undefined, level: s.level });
         continue;
       }
+      // Written so it builds on its own; HIGHLIGHTS defines the kind in lib/highlights.ts.
+      const lf = h as unknown as { kind: string; category: CategoryKey; count: number };
+      if (lf.kind === 'latestFigures') {
+        const used = new Set<string>();
+        for (const r of await getLatestIndicators(lf.category)) {
+          if (items.length >= lf.count) break;
+          if (used.has(r.key)) continue; // one reading per item, so the card shows different things
+          used.add(r.key);
+          const f = formatFigure(r);
+          const place = r.location && !r.label.includes(r.location) ? `, ${r.location}` : '';
+          const label = `${r.label}${place}${f.unit ? `, ${f.unit}` : ''}`;
+          // Change since the previous reading of the same item and place, when there is one.
+          const series = await getIndicatorSeries(r.key, r.location);
+          const prev = series.length > 1 ? series[series.length - 2] : undefined;
+          const pct = prev && prev.value ? ((r.value - prev.value) / prev.value) * 100 : null;
+          const md = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+          const chg = pct !== null && Math.round(pct) !== 0 ? `${pct > 0 ? '↑' : '↓'} ${Math.abs(pct).toFixed(0)}% since ${md(prev!.observed_on)} · ` : '';
+          const src = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(r.source) ? r.source : `${r.source}, ${md(r.observed_on)}`;
+          items.push({ label, value: f.value, date: r.observed_on, source: r.source, sub: `${chg}${src}` });
+        }
+        continue;
+      }
       if (h.kind === 'status') {
         const s = boards[h.board].find((x) => x.name === h.name || (x as StatusItem & { name_en?: string }).name_en === h.name);
         if (s) items.push({ label: s.name, value: s.status, date: s.as_of, source: s.source, sub: s.note ?? undefined, level: s.level });
         continue;
       }
+      if (h.kind !== 'figure') continue;
       const series = await getIndicatorSeries(h.key, h.location ?? '');
       const last = series.at(-1);
       if (!last) continue;
