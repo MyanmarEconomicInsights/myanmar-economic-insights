@@ -30,7 +30,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!isCategory(key)) notFound();
   const t = await getT();
   const c = t.lang === 'my' ? CAT_MY[key] : CATEGORIES[key];
-  const board = key === 'trade' ? 'trade' : key === 'conflict' ? 'hotspot' : null;
+  const board = key === 'trade' ? 'trade' : key === 'conflict' ? 'hotspot' : key === 'money' ? 'money' : null;
   const [entries, figures, status] = await Promise.all([getSectionEntries(200), getLatestIndicators(key), board ? getStatus(board) : Promise.resolve([])]);
   const mine = entries.filter((e) => e.category === key);
 
@@ -49,7 +49,7 @@ export default async function CategoryPage({ params }: Props) {
 
       {status.length > 0 && (
         <div style={{ marginBottom: 24 }}>
-          <StatusBoard id="board" title={key === 'trade' ? t.board_trade : t.board_hotspot} items={status} />
+          <StatusBoard id="board" title={key === 'trade' ? t.board_trade : key === 'money' ? t.board_money : t.board_hotspot} items={status} />
         </div>
       )}
 
