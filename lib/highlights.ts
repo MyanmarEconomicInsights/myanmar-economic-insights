@@ -7,13 +7,15 @@ export type HighlightDef =
   | { kind: 'figure'; key: string; location?: string; label: string; short: string; upIsBad: boolean; /** counts that restart (e.g. each month): show no % change */ noChange?: boolean }
   | { kind: 'status'; board: 'trade' | 'hotspot' | 'money'; name: string }
   /** The most recently updated rows of a status board, so new reports show up without editing this file. */
-  | { kind: 'latest'; board: 'trade' | 'hotspot' | 'money'; count: number };
+  | { kind: 'latest'; board: 'trade' | 'hotspot' | 'money'; count: number }
+  /** The newest sourced figures of a category (one per item, so towns and basket items rotate as new prices come in). */
+  | { kind: 'latestFigures'; category: CategoryKey; count: number };
 
 export const HIGHLIGHTS: Record<CategoryKey, HighlightDef[]> = {
   prices: [
-    { kind: 'figure', key: 'palm_oil', location: 'Yangon', label: 'Palm oil, Yangon, a viss', short: 'Palm oil, Ygn', upIsBad: true },
-    { kind: 'figure', key: 'petrol_local', location: 'Ayeyarwady', label: 'Petrol, Ayeyarwady, a litre', short: 'Petrol, delta', upIsBad: true },
-    { kind: 'figure', key: 'fertiliser', location: 'Rakhine', label: 'Fertiliser, Arakan, a sack', short: 'Fertiliser, Arakan', upIsBad: true },
+    // The 3 newest price readings, one per item (rice, eggs, chicken, oil, fuel…), from any town (Zaw, Dec 11).
+    // Older readings, e.g. Yangon palm oil, stay recorded on the Prices and Data pages.
+    { kind: 'latestFigures', category: 'prices', count: 3 },
   ],
   trade: [
     { kind: 'latest', board: 'trade', count: 3 },
