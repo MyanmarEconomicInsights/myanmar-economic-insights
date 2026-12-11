@@ -10,7 +10,7 @@ const LEVELS = ['open', 'restricted', 'serious', 'closed'];
 /**
  * Add or update rows on the status boards (upsert on board + name).
  * Header: Authorization: Bearer <POST_SECRET>
- * Body: { items: [{ board: 'trade'|'hotspot', name, place, status, level: open|restricted|serious|closed, note?, source, as_of: 'YYYY-MM-DD', sort? }],
+ * Body: { items: [{ board: 'trade'|'hotspot'|'money', name, place, status, level: open|restricted|serious|closed, note?, source, as_of: 'YYYY-MM-DD', sort? }],
  *         remove?: [{ board, name }] }
  */
 export async function POST(req: Request) {
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const remove = Array.isArray(b?.remove) ? b.remove : [];
   if (!items.length && !remove.length) return NextResponse.json({ ok: false, error: 'items or remove required' }, { status: 400 });
   for (const i of items) {
-    if (!['trade', 'hotspot'].includes(i?.board) || typeof i.name !== 'string' || typeof i.status !== 'string'
+    if (!['trade', 'hotspot', 'money'].includes(i?.board) || typeof i.name !== 'string' || typeof i.status !== 'string'
       || !LEVELS.includes(i.level) || typeof i.source !== 'string' || !i.source.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(i.as_of ?? '')) {
       return NextResponse.json({ ok: false, error: 'each item needs board, name, status, level, source and as_of', bad: i }, { status: 400 });
     }
