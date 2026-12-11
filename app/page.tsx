@@ -7,7 +7,7 @@ import InFocusRail from '@/components/InFocusRail';
 import InformalPanel from '@/components/InformalPanel';
 import FlightsBox from '@/components/FlightsBox';
 import ShipsBox from '@/components/ShipsBox';
-import PostMeta, { periodLabel } from '@/components/PostMeta';
+import PostMeta from '@/components/PostMeta';
 import StatusBoard from '@/components/StatusBoard';
 import WeekTable from '@/components/WeekTable';
 import WeeklyChart from '@/components/WeeklyChart';
@@ -74,20 +74,7 @@ export default async function Home() {
 
       <div className="grid" style={{ alignItems: 'start', marginTop: 24 }}>
         <div>
-            <section className="panel">
-              <p className="section-title">{t.todays_daily}</p>
-              <ul className="list">
-                {dailies.slice(0, 1).map((p) => (
-                  <li key={p.slug}><div className="kicker">{periodLabel(p)}</div><Link href={`/p/${p.slug}`}>{p.title}</Link>
-                    {p.sections.length > 0 && (
-                      <ul className="mini">{p.sections.map((s, i) => <li key={i}>{s.value && <b>{s.value}</b>} {s.label}</li>)}</ul>
-                    )}
-                  </li>
-                ))}
-                {!dailies.length && <li className="kicker">{t.daily_soon}</li>}
-              </ul>
-              <Link className="more" href="/daily">{t.prev_daily}</Link>
-            </section>
+          {/* Today's daily summary panel removed (Zaw, Dec 11): the daily is already at the top of the page. */}
           {weekly && (
             <section className="panel">
               <p className="section-title" style={{ marginBottom: 4 }}>{t.latest_weekly}</p>
