@@ -41,7 +41,7 @@ export interface Indicator {
 /** A row in the status boards (trade routes, pressure points). */
 export type StatusLevel = 'open' | 'restricted' | 'serious' | 'closed';
 export interface StatusItem {
-  board: 'trade' | 'hotspot';
+  board: 'trade' | 'hotspot' | 'money';
   name: string;          // e.g. "Myawaddy–Mae Sot"
   place: string;         // short context, e.g. "Thailand border"
   status: string;        // pill text, e.g. "Reopened"
