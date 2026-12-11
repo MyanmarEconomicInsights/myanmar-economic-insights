@@ -210,7 +210,7 @@ export interface Highlight {
 /** Key indicators: for each area, its configured highlight figures (latest value, change, source). */
 export async function getHighlights(): Promise<Record<CategoryKey, Highlight[]>> {
   const out = {} as Record<CategoryKey, Highlight[]>;
-  const boards = { trade: await getStatus('trade'), hotspot: await getStatus('hotspot') };
+  const boards = { trade: await getStatus('trade'), hotspot: await getStatus('hotspot'), money: await getStatus('money') };
   for (const cat of CATEGORY_ORDER) {
     const items: Highlight[] = [];
     for (const h of HIGHLIGHTS[cat]) {
