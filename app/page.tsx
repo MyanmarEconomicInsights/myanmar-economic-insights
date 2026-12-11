@@ -84,6 +84,12 @@ export default async function Home() {
             </section>
           )}
           <InformalPanel />
+          {/* Week-by-week table moved here from full width (Zaw, Dec 11) to fill the gap beside In Focus and the calendar. */}
+          <section className="panel">
+            <p className="section-title">{t.week_by_week}</p>
+            <WeekTable posts={weeklies.slice(0, 3)} />
+            <Link className="more" href="/weekly">{t.all_issues}</Link>
+          </section>
         </div>
         <aside>
           <InFocusRail />
@@ -94,12 +100,6 @@ export default async function Home() {
           </section>
         </aside>
       </div>
-
-      <section className="panel" style={{ marginTop: 24 }}>
-        <p className="section-title">{t.week_by_week}</p>
-        <WeekTable posts={weeklies.slice(0, 3)} />
-        <Link className="more" href="/weekly">{t.all_issues}</Link>
-      </section>
 
       <div className="boards" id="routes">
         <StatusBoard title={t.board_trade} items={trade} limit={4} moreHref="/c/trade#board" moreLabel={t.all_routes_gates} />
