@@ -5,9 +5,9 @@ import type { CategoryKey } from './types';
 
 export type HighlightDef =
   | { kind: 'figure'; key: string; location?: string; label: string; short: string; upIsBad: boolean; /** counts that restart (e.g. each month): show no % change */ noChange?: boolean }
-  | { kind: 'status'; board: 'trade' | 'hotspot'; name: string }
+  | { kind: 'status'; board: 'trade' | 'hotspot' | 'money'; name: string }
   /** The most recently updated rows of a status board, so new reports show up without editing this file. */
-  | { kind: 'latest'; board: 'trade' | 'hotspot'; count: number };
+  | { kind: 'latest'; board: 'trade' | 'hotspot' | 'money'; count: number };
 
 export const HIGHLIGHTS: Record<CategoryKey, HighlightDef[]> = {
   prices: [
@@ -25,9 +25,9 @@ export const HIGHLIGHTS: Record<CategoryKey, HighlightDef[]> = {
     { kind: 'figure', key: 'garment_closure_applications', label: 'Garment factories applying to close', short: 'Garment closures', upIsBad: true },
   ],
   money: [
-    { kind: 'figure', key: 'mmk_usd_street', label: 'Kyat per US$, street (DVB)', short: 'Street rate $', upIsBad: true },
-    { kind: 'figure', key: 'mmk_usd_official', label: 'Kyat per US$, official', short: 'Official rate $', upIsBad: true },
-    { kind: 'figure', key: 'mmk_usd_remittance_banks', label: 'Kyat per US$, remittance (official)', short: 'Remittance rate $', upIsBad: false },
+    // The 3 newest rows of the "Money and banking" board (bank freezes, Central Bank actions, remittances), so new money news shows up automatically.
+    // The kyat rates have their own chart on the home page (Zaw, Dec 11), so they are no longer on this card.
+    { kind: 'latest', board: 'money', count: 3 },
   ],
   conflict: [
     // the 3 newest rows of the "Economic pressure points" board, so new conflict news shows up automatically
